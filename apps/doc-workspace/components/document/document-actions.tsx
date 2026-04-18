@@ -57,7 +57,7 @@ export function DocumentActions({
 
       const payload = await response.json();
       if (!response.ok) {
-        throw new Error(payload.error ?? "Action failed.");
+        throw new Error(payload.error ?? t.actions.actionFailed);
       }
 
       if (payload.download) {
@@ -70,10 +70,10 @@ export function DocumentActions({
         link.click();
       }
 
-      setMessage(payload.message ?? (action === "parse" || action === "summary" ? "Job queued." : "Done."));
+      setMessage(action === "parse" || action === "summary" ? t.actions.queued : t.actions.done);
       router.refresh();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Unknown action error.");
+      setMessage(error instanceof Error ? error.message : t.actions.actionUnknownError);
     } finally {
       setBusyAction(null);
     }

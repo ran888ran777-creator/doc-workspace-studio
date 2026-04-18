@@ -10,7 +10,7 @@ export default async function MarketingPage() {
     <main>
       <section className="hero">
         <div>
-          <p className="eyebrow">Firecrawl x AI Workflow</p>
+          <p className="eyebrow">{t.marketing.eyebrow}</p>
           <h1>{t.appName}</h1>
           <p>{t.appTagline}</p>
           <div className="cta-row">
@@ -37,29 +37,29 @@ export default async function MarketingPage() {
         </div>
         <div className="hero-side">
           <div className="panel">
-            <p className="eyebrow">Core loop</p>
-            <h2>Upload - Parse - Summarize - Export</h2>
-            <p>Built for finance packs, tenders, policies, contracts, and internal operations docs.</p>
+            <p className="eyebrow">{t.marketing.coreLoop}</p>
+            <h2>{t.marketing.coreLoopTitle}</h2>
+            <p>{t.marketing.coreLoopBody}</p>
           </div>
           <div className="panel">
-            <p className="eyebrow">Production-minded MVP</p>
-            <p>Next.js, Prisma, DB-backed jobs, R2-compatible storage, Firecrawl parsing, and OpenAI review.</p>
+            <p className="eyebrow">{t.marketing.mvp}</p>
+            <p>{t.marketing.mvpBody}</p>
           </div>
         </div>
       </section>
 
       <section className="section-grid">
         <article>
-          <h2>Document parsing</h2>
-          <p>Keep raw Firecrawl responses and parsed markdown for auditability and retries.</p>
+          <h2>{t.marketing.parsingTitle}</h2>
+          <p>{t.marketing.parsingBody}</p>
         </article>
         <article>
-          <h2>AI review layer</h2>
-          <p>Run summaries, key facts, and later Q&A only after a stable parse is stored.</p>
+          <h2>{t.marketing.aiTitle}</h2>
+          <p>{t.marketing.aiBody}</p>
         </article>
         <article>
-          <h2>Operational clarity</h2>
-          <p>Every document has a source, status, queued jobs, export history, and failure reason.</p>
+          <h2>{t.marketing.opsTitle}</h2>
+          <p>{t.marketing.opsBody}</p>
         </article>
       </section>
     </main>

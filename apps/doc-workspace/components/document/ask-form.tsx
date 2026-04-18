@@ -34,12 +34,12 @@ export function AskForm({
 
       const payload = await response.json();
       if (!response.ok) {
-        throw new Error(payload.error ?? "Unable to answer question.");
+        throw new Error(payload.error ?? t.actions.askFailed);
       }
 
       setAnswer(payload.answer);
     } catch (submitError) {
-      setError(submitError instanceof Error ? submitError.message : "Unknown question error.");
+      setError(submitError instanceof Error ? submitError.message : t.actions.askUnknownError);
     } finally {
       setBusy(false);
     }

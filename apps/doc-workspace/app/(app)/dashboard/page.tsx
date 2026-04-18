@@ -26,7 +26,7 @@ export default async function DashboardPage() {
       <div className="cta-row">
         <div>
           <p className="eyebrow">{t.dashboard.title}</p>
-          <h1>{user.name ? `${user.name}'s documents` : t.dashboard.yourDocuments}</h1>
+          <h1>{user.name ? (locale === "ru" ? `Документы: ${user.name}` : `${user.name}${t.dashboard.userDocumentsSuffix}`) : t.dashboard.yourDocuments}</h1>
         </div>
         <Link className="primary-button" href="/documents/new">
           {t.nav.newDocument}
@@ -44,7 +44,7 @@ export default async function DashboardPage() {
                   <Link href={`/documents/${document.id}`}>{document.title}</Link>
                 </h2>
                 <div className="meta-row">
-                  <span className="meta">{document.sourceType}</span>
+                  <span className="meta">{document.sourceType === "FILE" ? t.dashboard.sourceFile : t.dashboard.sourceUrl}</span>
                   <span className="meta">{document.originalName ?? document.externalUrl ?? t.dashboard.untitled}</span>
                 </div>
               </div>

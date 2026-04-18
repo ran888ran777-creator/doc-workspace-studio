@@ -1,28 +1,93 @@
 import OpenAI from "openai";
 import { env } from "@/lib/env";
 
-function getClient() {
-  if (!env.OPENAI_API_KEY) {
-    if (env.DEV_USE_MOCK_SERVICES) {
-      return null;
-    }
+type AiProvider = "disabled" | "openai" | "anthropic";
 
-    throw new Error("OPENAI_API_KEY is missing.");
+function getProvider(): AiProvider {
+  if (env.OPENAI_API_KEY) {
+    return "openai";
   }
 
-  return new OpenAI({ apiKey: env.OPENAI_API_KEY });
+  if (env.ANTHROPIC_API_KEY) {
+    return "anthropic";
+  }
+
+  return "disabled";
+}
+
+function getOpenAIClient() {
+  return new OpenAI({
+    apiKey: env.OPENAI_API_KEY,
+    baseURL: env.OPENAI_BASE_URL || undefined
+  });
+}
+
+async function callAnthropic(prompt: string, system: string) {
+  const response = await fetch(env.ANTHROPIC_BASE_URL, {
+    method: "POST",
+    headers: {
+      "x-api-key": env.ANTHROPIC_API_KEY ?? "",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json"
+    },
+    body: JSON.stringify({
+      model: env.ANTHROPIC_MODEL,
+      max_tokens: 1400,
+      system,
+      messages: [
+        {
+          role: "user",
+          content: prompt
+        }
+      ]
+    })
+  });
+
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(`${response.status} ${response.statusText}${text ? `: ${text}` : ""}`);
+  }
+
+  const payload = (await response.json()) as {
+    content?: Array<{ type?: string; text?: string }>;
+  };
+
+  return payload.content?.find((item) => item.type === "text")?.text ?? "";
+}
+
+export function isAiConfigured() {
+  return getProvider() !== "disabled";
+}
+
+export function getAiProviderLabel() {
+  const provider = getProvider();
+  if (provider === "openai") {
+    return "OpenAI-compatible";
+  }
+  if (provider === "anthropic") {
+    return "Claude";
+  }
+  return "Disabled";
 }
 
 export async function generateSummary(markdown: string) {
-  const client = getClient();
-  if (!client) {
-    const preview = markdown.slice(0, 800);
-    return `Overview:\nLocal mock summary generated because OPENAI_API_KEY is not configured.\n\nKey facts:\n- Parsed markdown is available\n- Document preview length: ${preview.length} chars\n- Replace mock mode with a real key for semantic summaries\n\nAction items:\n- Connect Firecrawl and OpenAI keys\n- Tune extraction prompts\n- Add background jobs`;
+  const provider = getProvider();
+
+  if (provider === "disabled") {
+    throw new Error("AI provider is not configured. Add OPENAI_* or ANTHROPIC_* env vars.");
   }
 
-  const completion = await client.responses.create({
+  if (provider === "anthropic") {
+    return callAnthropic(
+      `Summarize this document. Return overview, key facts, and action items.\n\n${markdown}`,
+      "You summarize parsed business documents with precision."
+    );
+  }
+
+  const client = getOpenAIClient();
+  const completion = await client.chat.completions.create({
     model: env.OPENAI_MODEL,
-    input: [
+    messages: [
       {
         role: "system",
         content: "You summarize parsed business documents with precision."
@@ -34,18 +99,27 @@ export async function generateSummary(markdown: string) {
     ]
   });
 
-  return completion.output_text;
+  return completion.choices[0]?.message?.content ?? "";
 }
 
 export async function answerQuestion(markdown: string, question: string) {
-  const client = getClient();
-  if (!client) {
-    return `Mock answer:\nQuestion: ${question}\n\nThe app is running in local mock mode. Parsed markdown length: ${markdown.length} characters. Add OPENAI_API_KEY for evidence-based answers from the model.`;
+  const provider = getProvider();
+
+  if (provider === "disabled") {
+    throw new Error("AI provider is not configured. Add OPENAI_* or ANTHROPIC_* env vars.");
   }
 
-  const completion = await client.responses.create({
+  if (provider === "anthropic") {
+    return callAnthropic(
+      `Document:\n${markdown}\n\nQuestion:\n${question}`,
+      "Answer only from the provided document text. If evidence is missing, say so directly."
+    );
+  }
+
+  const client = getOpenAIClient();
+  const completion = await client.chat.completions.create({
     model: env.OPENAI_MODEL,
-    input: [
+    messages: [
       {
         role: "system",
         content: "Answer only from the provided document text. If evidence is missing, say so directly."
@@ -57,5 +131,5 @@ export async function answerQuestion(markdown: string, question: string) {
     ]
   });
 
-  return completion.output_text;
+  return completion.choices[0]?.message?.content ?? "";
 }

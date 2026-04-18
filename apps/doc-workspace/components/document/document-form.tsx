@@ -39,7 +39,7 @@ export function DocumentForm({ locale }: { locale: Locale }) {
 
       const payload = await response.json();
       if (!response.ok) {
-        throw new Error(payload.error ?? "Unable to create document.");
+        throw new Error(payload.error ?? t.actions.createFailed);
       }
 
       router.push(`/documents/${payload.document.id}`);
@@ -48,7 +48,7 @@ export function DocumentForm({ locale }: { locale: Locale }) {
       setError(
         submissionError instanceof Error
           ? submissionError.message
-          : "Unknown error while creating document."
+          : t.actions.createUnknownError
       );
     } finally {
       setSubmitting(false);

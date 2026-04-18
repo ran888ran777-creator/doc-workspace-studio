@@ -27,24 +27,28 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <span>{t.appTagline}</span>
               </div>
             </div>
-            <nav className="top-nav">
-              <LanguageSwitcher locale={locale} />
-              <Link href="/">{t.nav.home}</Link>
-              {user ? (
-                <>
-                  <Link href="/dashboard">{t.nav.dashboard}</Link>
-                  <Link href="/documents/new">{t.nav.newDocument}</Link>
-                  <Link href="/settings">{t.nav.settings}</Link>
-                  <span className="meta nav-user">{user.email}</span>
-                  <LogoutButton locale={locale} />
-                </>
-              ) : (
-                <>
-                  <Link href="/auth/login">{t.nav.signIn}</Link>
-                  <Link href="/auth/register">{t.nav.register}</Link>
-                </>
-              )}
-            </nav>
+            <div className="header-side">
+              <nav className="top-nav">
+                <Link href="/">{t.nav.home}</Link>
+                {user ? (
+                  <>
+                    <Link href="/dashboard">{t.nav.dashboard}</Link>
+                    <Link href="/documents/new">{t.nav.newDocument}</Link>
+                    <Link href="/settings">{t.nav.settings}</Link>
+                  </>
+                ) : (
+                  <>
+                    <Link href="/auth/login">{t.nav.signIn}</Link>
+                    <Link href="/auth/register">{t.nav.register}</Link>
+                  </>
+                )}
+              </nav>
+              <div className="header-utilities">
+                {user ? <span className="meta nav-user">{user.email}</span> : null}
+                <LanguageSwitcher locale={locale} />
+                {user ? <LogoutButton locale={locale} /> : null}
+              </div>
+            </div>
           </header>
           {children}
         </div>

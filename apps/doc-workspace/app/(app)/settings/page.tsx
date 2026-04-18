@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { env } from "@/lib/env";
 import { getCurrentMessages } from "@/lib/i18n-server";
+import { getAiProviderLabel, isAiConfigured } from "@/lib/openai";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,8 @@ export default async function SettingsPage() {
 
   const configured = {
     firecrawl: Boolean(env.FIRECRAWL_API_KEY),
-    openai: Boolean(env.OPENAI_API_KEY),
+    ai: isAiConfigured(),
+    aiProvider: getAiProviderLabel(),
     storage: Boolean(env.R2_BUCKET && env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY),
     database: Boolean(env.DATABASE_URL)
   };
@@ -37,7 +39,7 @@ export default async function SettingsPage() {
             </tr>
             <tr>
               <th>{t.settings.openai}</th>
-              <td>{configured.openai ? t.settings.configured : t.settings.missingOpenai}</td>
+              <td>{configured.ai ? `${t.settings.configured}: ${configured.aiProvider}` : t.settings.missingOpenai}</td>
             </tr>
             <tr>
               <th>{t.settings.storage}</th>

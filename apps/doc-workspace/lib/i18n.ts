@@ -16,6 +16,11 @@ export const messages = {
       signIn: "Sign in",
       register: "Register"
     },
+    language: {
+      label: "Language",
+      english: "EN",
+      russian: "RU"
+    },
     auth: {
       welcomeBack: "Welcome back",
       createAccount: "Create account",
@@ -31,18 +36,37 @@ export const messages = {
       passwordPlaceholder: "Minimum 8 characters",
       working: "Working...",
       needAccount: "Need an account?",
-      haveAccount: "Already have an account?"
+      haveAccount: "Already have an account?",
+      authFailed: "Authentication failed.",
+      unknownAuthError: "Unknown authentication error."
     },
     dashboard: {
       title: "Dashboard",
       yourDocuments: "Your documents",
+      userDocumentsSuffix: "'s documents",
       empty: "No documents yet. Start with a public PDF URL or upload a file into storage-backed parsing.",
-      untitled: "Untitled source"
+      untitled: "Untitled source",
+      sourceFile: "File",
+      sourceUrl: "URL"
     },
     newDocument: {
       eyebrow: "New document",
       title: "Create a parsing workspace",
       body: "Start narrow: upload a file to storage or paste a URL to a supported document. Firecrawl parses it, then the workspace layers summary, facts, and export on top."
+    },
+    marketing: {
+      eyebrow: "Firecrawl x AI-процесс",
+      coreLoop: "Core loop",
+      coreLoopTitle: "Upload - Parse - Summarize - Export",
+      coreLoopBody: "Built for finance packs, tenders, policies, contracts, and internal operations docs.",
+      mvp: "Production-minded MVP",
+      mvpBody: "Next.js, Prisma, DB-backed jobs, R2-compatible storage, Firecrawl parsing, and optional AI review.",
+      parsingTitle: "Document parsing",
+      parsingBody: "Keep raw Firecrawl responses and parsed markdown for auditability and retries.",
+      aiTitle: "AI review layer",
+      aiBody: "Run summaries, key facts, and later Q&A only after a stable parse is stored.",
+      opsTitle: "Operational clarity",
+      opsBody: "Every document has a source, status, queued jobs, export history, and failure reason."
     },
     document: {
       workspace: "Document workspace",
@@ -57,7 +81,9 @@ export const messages = {
       noTables: "No extracted tables available.",
       jobs: "Recent jobs",
       noJobs: "No jobs queued yet.",
-      parseMode: "PDF mode"
+      parseMode: "PDF mode",
+      sourceFile: "File",
+      sourceUrl: "URL"
     },
     actions: {
       pasteUrl: "Paste URL",
@@ -74,15 +100,23 @@ export const messages = {
       fast: "Fast",
       createWorkspace: "Create document workspace",
       creatingWorkspace: "Creating workspace...",
+      createFailed: "Unable to create document.",
+      createUnknownError: "Unknown error while creating document.",
       runParse: "Run parse",
       generateSummary: "Generate summary",
       exportMd: "Export .md",
       exportJson: "Export .json",
       queueing: "Queueing...",
+      queued: "Job queued.",
+      done: "Done.",
+      actionFailed: "Action failed.",
+      actionUnknownError: "Unknown action error.",
       askDocument: "Ask the document",
       askPlaceholder: "What are the deadlines, obligations, owners, or key decisions?",
       ask: "Ask",
       thinking: "Thinking...",
+      askFailed: "Unable to answer question.",
+      askUnknownError: "Unknown question error.",
       waitUntilReady: "Wait until parsing and summary complete before asking questions."
     },
     settings: {
@@ -90,20 +124,20 @@ export const messages = {
       configuredProviders: "Configured providers",
       database: "Database",
       firecrawl: "Firecrawl",
-      openai: "OpenAI",
+      openai: "AI provider",
       storage: "Storage",
       connected: "Connected",
       configured: "Configured",
       missingDatabase: "Missing DATABASE_URL",
       missingFirecrawl: "Missing FIRECRAWL_API_KEY",
-      missingOpenai: "Missing OPENAI_API_KEY",
+      missingOpenai: "Missing OPENAI_* or ANTHROPIC_*",
       missingStorage: "Missing R2_* env vars",
       account: "Account",
       signedInAs: "Signed in as",
-      accountBody: "Local auth is now cookie-backed with password hashing. For production, replace it only if you need SSO, password reset, or organization-level controls.",
+      accountBody: "Local auth is cookie-backed with password hashing. Replace it in production only if you need SSO, password reset, or organization-level controls.",
       nextStep: "Next step",
       jobsTitle: "Background processing is DB-backed",
-      jobsBody: "Parse and summary now enqueue jobs and return immediately. The current runner is in-process for local MVP usage; replace it with Inngest or Trigger.dev if you need multi-instance reliability and retries."
+      jobsBody: "Parse and summary enqueue jobs and return immediately. The current runner is in-process for local MVP usage; replace it with Inngest or Trigger.dev if you need multi-instance reliability and retries."
     },
     status: {
       UPLOADED: "Queued",
@@ -128,7 +162,7 @@ export const messages = {
   },
   ru: {
     appName: "Doc Workspace",
-    appTagline: "Парсинг, просмотр, саммари и экспорт документов.",
+    appTagline: "Парсинг, просмотр, сводка и экспорт документов.",
     nav: {
       home: "Главная",
       dashboard: "Документы",
@@ -137,48 +171,74 @@ export const messages = {
       signIn: "Войти",
       register: "Регистрация"
     },
+    language: {
+      label: "Язык",
+      english: "EN",
+      russian: "RU"
+    },
     auth: {
       welcomeBack: "С возвращением",
       createAccount: "Создать аккаунт",
       signIn: "Войти",
       register: "Регистрация",
-      useCredentials: "Войдите с помощью учётных данных вашего workspace.",
+      useCredentials: "Войдите с помощью учётных данных этого рабочего пространства.",
       createLocalAccount: "Создайте локальный аккаунт для этого экземпляра Doc Workspace.",
       name: "Имя",
       email: "Email",
       password: "Пароль",
-      namePlaceholder: "Оператор",
+      namePlaceholder: "Оператор проекта",
       emailPlaceholder: "you@example.com",
       passwordPlaceholder: "Минимум 8 символов",
       working: "Обработка...",
       needAccount: "Нет аккаунта?",
-      haveAccount: "Уже есть аккаунт?"
+      haveAccount: "Уже есть аккаунт?",
+      authFailed: "Не удалось выполнить вход.",
+      unknownAuthError: "Неизвестная ошибка аутентификации."
     },
     dashboard: {
       title: "Панель",
       yourDocuments: "Ваши документы",
-      empty: "Документов пока нет. Начните с публичного PDF URL или загрузите файл в storage-backed parsing.",
-      untitled: "Источник без названия"
+      userDocumentsSuffix: "",
+      empty: "Документов пока нет. Начните с публичной ссылки на PDF или загрузите файл в хранилище для парсинга.",
+      untitled: "Источник без названия",
+      sourceFile: "Файл",
+      sourceUrl: "URL"
     },
     newDocument: {
       eyebrow: "Новый документ",
-      title: "Создать workspace для парсинга",
-      body: "Начните узко: загрузите файл в storage или вставьте URL поддерживаемого документа. Firecrawl разберёт его, после чего workspace добавит саммари, факты и экспорт."
+      title: "Создать рабочее пространство документа",
+      body: "Начните с узкого сценария: загрузите файл в хранилище или вставьте ссылку на поддерживаемый документ. Firecrawl разберёт его, а рабочее пространство добавит сверху сводку, факты и экспорт."
+    },
+    marketing: {
+      eyebrow: "Firecrawl x AI workflow",
+      coreLoop: "Основной цикл",
+      coreLoopTitle: "Загрузка - Парсинг - Сводка - Экспорт",
+      coreLoopBody: "Подходит для прайсов, тендеров, политик, договоров и внутренних операционных документов.",
+      mvp: "Production-minded MVP",
+      mvpBody: "Next.js, Prisma, фоновые задания в БД, R2-совместимое хранилище, парсинг через Firecrawl и опциональный AI-слой.",
+      parsingTitle: "Парсинг документов",
+      parsingBody: "Сохраняйте сырой ответ Firecrawl и распарсенный markdown для аудита, повторной обработки и отладки.",
+      aiTitle: "AI-слой анализа",
+      aiBody: "Запускайте сводки, ключевые факты и Q&A только после того, как в системе сохранён стабильный parse.",
+      opsTitle: "Операционная ясность",
+      opsBody: "У каждого документа есть источник, статус, очередь задач, история экспорта и причина сбоя."
     },
     document: {
-      workspace: "Рабочая область документа",
+      workspace: "Рабочее пространство документа",
       cleaned: "Очищенный текст",
-      raw: "Сырой parse",
-      noParse: "Парсинг ещё не выполнен. Сначала запустите parse.",
-      cleanedNote: "OCR-нормализация применяется автоматически после parse.",
+      raw: "Сырой парсинг",
+      noParse: "Результата парсинга пока нет. Сначала запустите парсинг.",
+      cleanedNote: "Нормализация OCR применяется автоматически после парсинга.",
       overview: "Обзор",
-      noSummary: "Саммари пока нет.",
+      noSummary: "Сводки пока нет.",
       metadata: "Метаданные",
       tables: "Таблицы",
       noTables: "Извлечённых таблиц пока нет.",
-      jobs: "Последние jobs",
-      noJobs: "Очередь пока пуста.",
-      parseMode: "Режим PDF"
+      jobs: "Последние задачи",
+      noJobs: "Очередь задач пока пуста.",
+      parseMode: "Режим PDF",
+      sourceFile: "Файл",
+      sourceUrl: "URL"
     },
     actions: {
       pasteUrl: "Вставить URL",
@@ -188,55 +248,63 @@ export const messages = {
       url: "Публичный или signed URL",
       urlPlaceholder: "https://example.com/report.pdf",
       file: "Файл",
-      pdfMode: "Режим парсинга PDF",
+      pdfMode: "Режим обработки PDF",
       pdfModeHint: "Используется только для PDF. OCR лучше подходит для сканов.",
       auto: "Авто",
       ocr: "OCR",
       fast: "Быстрый",
-      createWorkspace: "Создать workspace документа",
-      creatingWorkspace: "Создание workspace...",
-      runParse: "Запустить parse",
-      generateSummary: "Сгенерировать саммари",
+      createWorkspace: "Создать рабочее пространство документа",
+      creatingWorkspace: "Создание рабочего пространства...",
+      createFailed: "Не удалось создать документ.",
+      createUnknownError: "Неизвестная ошибка при создании документа.",
+      runParse: "Запустить парсинг",
+      generateSummary: "Сгенерировать сводку",
       exportMd: "Экспорт .md",
       exportJson: "Экспорт .json",
-      queueing: "Постановка в очередь...",
+      queueing: "Ставим в очередь...",
+      queued: "Задача поставлена в очередь.",
+      done: "Готово.",
+      actionFailed: "Не удалось выполнить действие.",
+      actionUnknownError: "Неизвестная ошибка действия.",
       askDocument: "Спросить документ",
-      askPlaceholder: "Какие здесь дедлайны, обязательства, владельцы или ключевые решения?",
+      askPlaceholder: "Какие здесь дедлайны, обязательства, ответственные или ключевые решения?",
       ask: "Спросить",
       thinking: "Думаю...",
-      waitUntilReady: "Дождитесь завершения parse и summary, прежде чем задавать вопросы."
+      askFailed: "Не удалось получить ответ.",
+      askUnknownError: "Неизвестная ошибка вопроса.",
+      waitUntilReady: "Дождитесь завершения парсинга и сводки, прежде чем задавать вопросы."
     },
     settings: {
       environment: "Окружение",
       configuredProviders: "Подключённые провайдеры",
       database: "База данных",
       firecrawl: "Firecrawl",
-      openai: "OpenAI",
-      storage: "Storage",
+      openai: "AI-провайдер",
+      storage: "Хранилище",
       connected: "Подключено",
       configured: "Настроено",
       missingDatabase: "Нет DATABASE_URL",
       missingFirecrawl: "Нет FIRECRAWL_API_KEY",
-      missingOpenai: "Нет OPENAI_API_KEY",
-      missingStorage: "Нет R2_* переменных",
+      missingOpenai: "Нет OPENAI_* или ANTHROPIC_*",
+      missingStorage: "Нет переменных R2_*",
       account: "Аккаунт",
       signedInAs: "Вы вошли как",
-      accountBody: "Локальная аутентификация теперь работает через хеширование пароля и signed cookie. Для продакшена заменяйте её только если нужны SSO, сброс пароля или организация команд.",
+      accountBody: "Локальная аутентификация работает через cookie и хеширование пароля. Для production меняйте её только если нужны SSO, сброс пароля или организационные ограничения.",
       nextStep: "Следующий шаг",
       jobsTitle: "Фоновая обработка хранится в БД",
-      jobsBody: "Parse и summary теперь ставятся в очередь и сразу возвращают ответ. Текущий runner работает in-process для локального MVP; замените его на Inngest или Trigger.dev, если нужна надёжность между несколькими инстансами и ретраи."
+      jobsBody: "Парсинг и сводка теперь ставятся в очередь и сразу возвращают ответ. Текущий runner работает in-process для локального MVP; замените его на Inngest или Trigger.dev, если нужна надёжность между несколькими инстансами и ретраи."
     },
     status: {
       UPLOADED: "В очереди",
       PARSING: "Парсинг",
-      PARSED: "Разобран",
-      SUMMARIZING: "Саммари",
+      PARSED: "Разобрано",
+      SUMMARIZING: "Сводка",
       READY: "Готово",
       FAILED: "Ошибка"
     },
     jobs: {
-      PARSE: "Parse",
-      SUMMARY: "Summary",
+      PARSE: "Парсинг",
+      SUMMARY: "Сводка",
       PENDING: "Ожидает",
       RUNNING: "В работе",
       SUCCEEDED: "Успешно",

@@ -56,7 +56,7 @@ export default async function DocumentDetailPage({
           <h1>{document.title}</h1>
           <div className="meta-row">
             <StatusBadge locale={locale} status={document.status} />
-            <span className="meta">{document.sourceType}</span>
+            <span className="meta">{document.sourceType === "FILE" ? t.document.sourceFile : t.document.sourceUrl}</span>
             <span className="meta">
               {t.document.parseMode}: {document.pdfParseMode}
             </span>

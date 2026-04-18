@@ -1,12 +1,11 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { Locale } from "@/lib/i18n";
 
 export function LanguageSwitcher({ locale }: { locale: Locale }) {
-  const router = useRouter();
   const [busy, setBusy] = useState(false);
+  const label = locale === "ru" ? "Переключение языка" : "Language switcher";
 
   async function setLocale(nextLocale: Locale) {
     if (nextLocale === locale) {
@@ -22,14 +21,14 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
         },
         body: JSON.stringify({ locale: nextLocale })
       });
-      router.refresh();
+      window.location.reload();
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <div className="language-switcher" aria-label="Language switcher">
+    <div className="language-switcher" aria-label={label}>
       <button
         className={locale === "en" ? "active" : ""}
         disabled={busy}

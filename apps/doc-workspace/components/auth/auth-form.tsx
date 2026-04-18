@@ -34,13 +34,13 @@ export function AuthForm({ mode, locale }: { mode: "login" | "register"; locale:
 
       const payload = await response.json();
       if (!response.ok) {
-        throw new Error(payload.error ?? "Authentication failed.");
+        throw new Error(payload.error ?? t.auth.authFailed);
       }
 
       router.push("/dashboard");
       router.refresh();
     } catch (authError) {
-      setError(authError instanceof Error ? authError.message : "Unknown authentication error.");
+      setError(authError instanceof Error ? authError.message : t.auth.unknownAuthError);
     } finally {
       setSubmitting(false);
     }
